@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Book Barber — Menu Demo</title>
+
+    <style>
+        /* ---- basic page ---- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+            background: #000;
+            color: #fff;
+        }
+
+        /* ---- top bar / logo ---- */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            position: relative;
+            z-index: 400;
+        }
+
+        #logo img {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+        }
+
+        /* ---- hamburger button ---- */
+        #menu {
+            width: 44px;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 6px;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            z-index: 0;
+        }
+
+        #menu:focus {
+            outline: 2px solid #555;
+            outline-offset: 3px;
+        }
+
+        .bar {
+            display: block;
+            height: 4px;
+            border-radius: 4px;
+            background: #d0d0d0;
+            /* visible on black background */
+            transition: transform .30s ease, opacity .30s ease;
+        }
+
+        /* transform into X when .icon present */
+        .icon #bar1 {
+            transform: translateY(12px) rotate(45deg);
+        }
+
+        .icon #bar2 {
+            opacity: 0;
+            transform: scaleX(.2);
+        }
+
+        .icon #bar3 {
+            transform: translateY(-12px) rotate(-45deg);
+        }
+
+        /* ---- overlay menu (hidden by default) ---- */
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            /* top:0;right:0;bottom:0;left:0 */
+            background: rgba(0, 0, 0, 0.98);
+            display: flex;
+            align-items: left;
+            justify-content: left;
+            transform: translateY(-100%);
+            transition: transform .35s cubic-bezier(.22, .9, .3, 1);
+            z-index: 000;
+            pointer-events: none;
+            /* blocked when closed */
+        }
+
+        .nav-overlay.open {
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* ---- nav list ---- */
+        .nav {
+            list-style: none;
+            text-align: center;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav li {
+            margin: 18px 0;
+        }
+
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 28px;
+            padding: 10px 18px;
+            display: inline-block;
+            border-radius: 8px;
+            transition: background .18s ease;
+        }
+
+        .nav a:hover {
+            background: maroon;
+            color: #fff;
+        }
+
+        /* prevent body scroll when menu open */
+        .no-scroll {
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div id="logo">
+            <!-- replace with your logo path -->
+            <img src="images/logo.png" alt="KCOS Cuts logo" />
+        </div>
+
+        <!-- hamburger button -->
+        <button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navOverlay">
+            <span class="bar" id="bar1"></span>
+            <span class="bar" id="bar2"></span>
+            <span class="bar" id="bar3"></span>
+        </button>
+    </header>
+
+    <!-- full-screen overlay menu -->
+    <nav id="navOverlay" class="nav-overlay" aria-hidden="true">
+        <ul id="navbar" class="nav">
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="bookings.html">Bookings</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="coin.html">Coins</a></li>
+            <li><a href="logout.html">Logout</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        // safe: script runs after DOM because it is at the end of body
+        const btn = document.getElementById('menu');
+        const overlay = document.getElementById('navOverlay');
+        const navbar = document.getElementById('navbar');
+
+        function onclickmenu() {
+            const opened = !btn.classList.contains('icon');
+
+            // toggle visual X
+            btn.classList.toggle('icon');
+
+            // show/hide overlay
+            overlay.classList.toggle('open');
+
+            // prevent background scroll
+            document.body.classList.toggle('no-scroll');
+
+            // accessibility attributes
+            btn.setAttribute('aria-expanded', String(opened));
+            overlay.setAttribute('aria-hidden', String(!opened));
+        }
+
+        // use click handler
+        btn.addEventListener('click', onclickmenu);
+
+        // close menu when a link is clicked (optional)
+        navbar.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                // close UI but let link navigate
+                btn.classList.remove('icon');
+                overlay.classList.remove('open');
+                document.body.classList.remove('no-scroll');
+                btn.setAttribute('aria-expanded', 'false');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        // close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && overlay.classList.contains('open')) {
+                btn.classList.remove('icon');
+                overlay.classList.remove('open');
+                document.body.classList.remove('no-scroll');
+                btn.setAttribute('aria-expanded', 'false');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+        });
+    </script>
+</body>
+
+</html>

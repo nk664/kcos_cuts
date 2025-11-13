@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KCOS Cuts - Login & Register</title>
+    <link rel="stylesheet" href="signin.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Logo + Tagline -->
+        <div class="logo-area">
+            <img src="images/logo.png" alt="KCOS Cuts Logo" />
+            <p>Book Your Look at Your Doorstep</p>
+        </div>
+
+        <!-- Toggle Buttons -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('customer')">Customer</button>
+            <button class="tab-button" onclick="switchTab('barber')">Barber</button>
+        </div>
+
+        <!-- Customer Form -->
+        <form id="customerForm" class="active">
+            <h2>Customer SignIn </h2>
+            <input type="email" placeholder="Email" required />
+            <input type="password" placeholder="Password" required />
+            <button class="submit-btn">Continue</button>
+            <div class="forgot" onclick="alert('Forgot Password coming soon')">Forgot Password?</div>
+        <a href="signup.html" class="registration">SignUp</a>
+        </form>
+
+        <!-- Barber Form -->
+        <form id="barberForm">
+            <h2>Barber SignIn</h2>
+            <input type="email" placeholder="Email" required />
+            <input type="password" placeholder="Password" required />
+            <button class="submit-btn">Continue</button>
+            <div class="forgot" onclick="alert('Forgot Password coming soon')">Forgot Password?</div>
+          <a href="signup.html" class="registration">SignUp</a>
+        </form>
+        <!-- customer registeration -->
+
+    </div>
+
+    <!-- Footer -->
+    <footer>© 2025 KCOS Cuts. All rights reserved.</footer>
+
+    <script>
+        function switchTab(type) {
+            const buttons = document.querySelectorAll(".tab-button");
+            buttons.forEach(btn => btn.classList.remove("active"));
+
+            if (type === 'customer') {
+                document.getElementById("customerForm").classList.add("active");
+                document.getElementById("barberForm").classList.remove("active");
+                buttons[0].classList.add("active");
+            } else {
+                document.getElementById("barberForm").classList.add("active");
+                document.getElementById("customerForm").classList.remove("active");
+                buttons[1].classList.add("active");
+            }
+        }
+    </script>
+</body>
+
+</html>

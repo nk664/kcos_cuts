@@ -1,0 +1,138 @@
+/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Body ===== */
+body {
+    font-family: sans-serif;
+    background: url(images/background.jpg) no-repeat center center/cover;
+    color: silver;
+    min-height: 100vh;
+}
+
+/* ===== Main container ===== */
+#main {
+    width: 100%;
+}
+
+/* ===== Navbar / Top bar ===== */
+#nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background-color: rgb(20, 18, 18);
+    position: relative;
+    z-index: 100;
+}
+
+/* Logo */
+#logo img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+/* ===== Hamburger Menu ===== */
+#menu {
+    width: 35px;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    z-index: 200;
+}
+
+/* Hamburger bars */
+.bar {
+    height: 4px;
+    width: 100%;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Hamburger animation to X when clicked */
+#menu.icon #bar1 {
+    transform: rotate(45deg) translate(9px, 5px);
+}
+
+#menu.icon #bar2 {
+    opacity: 0;
+}
+
+#menu.icon #bar3 {
+    transform: rotate(-45deg) translate(9px, -5px);
+}
+
+/* ===== Navbar Menu ===== */
+#navbar {
+    list-style: none;
+    display: none;
+    /* hidden by default */
+    flex-direction: column;
+    background-color: rgb(20, 18, 18);
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 50vh;
+    padding: 20px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    z-index: 150;
+}
+
+/* Show menu when toggled */
+#navbar.show {
+    display: flex;
+}
+
+/* Navbar links */
+#navbar li {
+    margin: 10px 0;
+}
+
+#navbar li a {
+    color: silver;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 8px 12px;
+    display: block;
+    border-radius: 4px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#navbar li a:hover {
+    background-color: maroon;
+    color: white;
+}
+
+footer {
+    background-color: rgb(12, 9, 9);
+    color: silver;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 100vh;
+}
+
+.social-links {
+    margin-top: 10px;
+}
+
+.social-links a {
+    color: silver;
+    font-size: 20px;
+    margin: 0 10px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    color: maroon;
+
+
+}

@@ -1,0 +1,94 @@
+body {
+    background-color: black;
+    color: silver;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(20, 18, 18);
+    padding: 25px 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 100px;
+    height: 100px;
+    margin-right: 10px;
+}
+
+.logo h1 {
+    font-size: 28px;
+    color: silver;
+    margin: 0;
+}
+
+.topnav {
+    display: flex;
+    gap: 20px;
+}
+
+.topnav a {
+    color: maroon;
+    text-decoration: none;
+    font-size: 17px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.topnav a:hover {
+    background-color: maroon;
+    color: white;
+}
+.main{
+    text-align: center;
+    background: url(images/background.jpg) no-repeat center center/cover;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.main button{
+width: 200px;
+height: 50px;
+border-radius: 10px;
+color: maroon;
+background-color: gray;
+border: none;
+}
+.main button:hover{
+    background-color: maroon;
+    color: silver;
+}
+footer{
+    background-color: rgb(12, 9, 9);
+    color: silver;
+    text-align: center;
+    padding: 20px 0;
+}
+.social-links{
+    margin-top: 10px;
+}
+.social-links a{
+    color: silver;
+    font-size: 20px;
+    margin: 0 10px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+.social-links a:hover{
+    color: maroon;
+
+
+}
